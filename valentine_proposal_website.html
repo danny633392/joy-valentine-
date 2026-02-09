@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Joy, Will You Be My Valentine? ❤️</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .card {
+      background: white;
+      padding: 30px 20px;
+      border-radius: 25px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      width: 95%;
+      max-width: 420px;
+      animation: fadeIn 1.8s ease-in-out;
+    }
+
+    h1 {
+      color: #e63946;
+      font-size: 2rem;
+      margin-bottom: 15px;
+    }
+
+    h2 {
+      color: #ff4d6d;
+      font-size: 1.6rem;
+      margin-bottom: 20px;
+    }
+
+    p {
+      font-size: 1.05rem;
+      color: #444;
+      margin-bottom: 25px;
+      line-height: 1.5;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    button {
+      padding: 14px 28px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+      width: 130px;
+    }
+
+    .yes {
+      background: #e63946;
+      color: white;
+    }
+
+    .yes:hover {
+      background: #d62839;
+      transform: scale(1.1);
+    }
+
+    .no {
+      background: #eee;
+      color: #555;
+      position: relative;
+    }
+
+    .no:hover {
+      transform: translateX(40px);
+    }
+
+    #response {
+      margin-top: 30px;
+      font-size: 1.4rem;
+      color: #e63946;
+      display: none;
+    }
+
+    .heart {
+      font-size: 2.5rem;
+      animation: pulse 1.2s infinite;
+      margin-top: 15px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Music -->
+  <audio id="bg-music" autoplay loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_28c5c9db8c.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="card">
+    <h1>Joy ❤️</h1>
+    <p>
+      Ever since you came into my life, my world has been brighter, warmer,
+      and filled with smiles. You mean more to me than words can truly express.
+    </p>
+
+    <h2>Will you be my Valentine? 💕</h2>
+
+    <div class="buttons">
+      <button class="yes" onclick="sayYes()">Yes 💖</button>
+      <button class="no">No 🙈</button>
+    </div>
+
+    <div id="response">
+      Yay!!! I’m so excited to spend Valentine’s Day with you, Joy 😍🌹
+      <div class="heart">❤️</div>
+    </div>
+  </div>
+
+  <script>
+    function sayYes() {
+      const response = document.getElementById('response');
+      response.style.display = 'block';
+
+      const music = document.getElementById('bg-music');
+      music.volume = 0.6;
+      music.play();
+    }
+  </script>
+</body>
+</html>
